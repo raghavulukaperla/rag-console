@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+.git
+.gitignore
+.github
+*.md
+.claude
+.vscode
+.env
+.env.*
+npm-debug.log*
+mock-server/node_modules

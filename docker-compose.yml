@@ -1,0 +1,22 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '8080:80'
+    depends_on:
+      - mock-server
+    restart: unless-stopped
+
+  # Optional bundled demo backend - the frontend's default configuration already
+  # points at http://localhost:4000, so this makes the container stack clickable
+  # out of the box, just like `npm run dev:all` does locally. Remove this service
+  # (and point Settings -> Backend at your real API) once you have one to test against.
+  mock-server:
+    build:
+      context: .
+      dockerfile: mock-server/Dockerfile
+    ports:
+      - '4000:4000'
+    restart: unless-stopped
